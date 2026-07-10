@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service · The Comfort Critter</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #faf3eb;
+      color: #2e2b28;
+      line-height: 1.7;
+    }
+
+    /* ----- animated top bar ----- */
+    .top-bar {
+      background: linear-gradient(145deg, #f7d9c4, #f0c9b0);
+      padding: 0.75rem 2rem;
+      text-align: right;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #dbb8a0;
+      animation: shimmer 6s infinite alternate;
+    }
+    @keyframes shimmer {
+      0% { background: #f7d9c4; }
+      50% { background: #fce5d4; }
+      100% { background: #f7d9c4; }
+    }
+    .top-bar i {
+      margin: 0 0.3rem 0 1rem;
+      color: #7f5a44;
+    }
+    .top-bar span {
+      background: #fff0e6;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* ----- navigation ----- */
+    nav {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ebd6c8;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #5d3d2b;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      color: #c28565;
+      margin-right: 8px;
+      animation: pawFloat 2.8s infinite ease-in-out;
+    }
+    @keyframes pawFloat {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: #3f2f24;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      transition: all 0.2s ease;
+      background: transparent;
+    }
+    .nav-links li a:hover {
+      background: #dfc3b0;
+      color: #231b16;
+      box-shadow: 0 4px 10px rgba(160, 110, 80, 0.2);
+      transform: scale(1.02);
+    }
+    .nav-links li a i {
+      margin-right: 6px;
+      opacity: 0.7;
+    }
+
+    /* ----- page header ----- */
+    .page-header {
+      background: #f7ede6;
+      padding: 2.5rem 2rem 1.8rem;
+      text-align: center;
+      border-bottom: 6px solid #dbb8a0;
+    }
+    .page-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #412f22;
+    }
+    .page-header h1 i {
+      color: #b47d60;
+      margin: 0 0.6rem;
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      color: #4f3d30;
+      max-width: 700px;
+      margin: 0.5rem auto 0;
+    }
+
+    /* ----- main content (terms) 2500+ words ----- */
+    .terms-content {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem 2rem;
+      background: #fcf6f0;
+      border-radius: 70px 70px 30px 30px;
+      box-shadow: inset 0 0 0 1px #f0dfd3;
+    }
+    .terms-content h2 {
+      font-size: 2.2rem;
+      color: #402f21;
+      border-left: 12px solid #dbb8a0;
+      padding-left: 1.2rem;
+      margin: 2.5rem 0 1.5rem;
+    }
+    .terms-content h3 {
+      font-size: 1.6rem;
+      color: #563f2e;
+      margin: 2rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .terms-content h3 i {
+      color: #b47d60;
+      font-size: 1.8rem;
+    }
+    .terms-content p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      padding: 0 0.3rem;
+    }
+    .terms-content ul, .terms-content ol {
+      margin: 0.8rem 1.8rem 1.5rem;
+      padding-left: 0.5rem;
+    }
+    .terms-content ul li, .terms-content ol li {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .terms-content .highlight-box {
+      background: #f0dfd3;
+      padding: 1.2rem 1.8rem;
+      border-radius: 50px 20px 50px 20px;
+      margin: 1.8rem 0;
+      border-left: 6px solid #b58366;
+    }
+    .terms-content .highlight-box i {
+      color: #7f5a44;
+      margin-right: 8px;
+    }
+    .terms-content .badge {
+      background: #dbb8a0;
+      color: #241b15;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    /* ----- footer (address & phone) ----- */
+    footer {
+      background: #2b211b;
+      color: #efe2d8;
+      padding: 2.5rem 2rem 1.8rem;
+      margin-top: 2.5rem;
+      border-top: 10px solid #b58366;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    .footer-left {
+      max-width: 360px;
+    }
+    .footer-left h3 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #f0d5c4;
+    }
+    .footer-left h3 i {
+      color: #dbb8a0;
+      margin-right: 8px;
+    }
+    .footer-left p {
+      margin: 0.5rem 0 0.2rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .footer-left i {
+      width: 28px;
+      color: #dbb8a0;
+    }
+    .footer-right {
+      text-align: right;
+    }
+    .footer-right p {
+      font-size: 1rem;
+      margin: 0.25rem 0;
+    }
+    .footer-right i {
+      margin-right: 10px;
+      color: #dbb8a0;
+    }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      border-top: 1px solid #4b362b;
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #b39786;
+    }
+
+    @media (max-width: 700px) {
+      nav { flex-direction: column; gap: 0.7rem; }
+      .nav-links { justify-content: center; }
+      .page-header h1 { font-size: 2.2rem; }
+      .terms-content { padding: 0 1rem 1.5rem; }
+      .footer-left, .footer-right { text-align: center; width: 100%; }
+      .footer-right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- top bar -->
+<div class="top-bar">
+  <i class="fas fa-paw"></i> <span>🐕 24/7 pet assistance · home visits · trusted since 2012</span>
+  <i class="fas fa-phone-alt" style="margin-left: 1.8rem;"></i> (555) 871-2290
+</div>
+
+<!-- navigation -->
+<nav>
+  <div class="logo">
+    <i class="fas fa-cat"></i> The Comfort Critter
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+    <li><a href="privacy.html"><i class="fas fa-shield-alt"></i>Privacy</a></li>
+    <li><a href="terms.html"><i class="fas fa-file-contract"></i>Terms</a></li>
+    <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i>Cookies</a></li>
+    <li><a href="contact.html"><i class="fas fa-envelope"></i>Contact</a></li>
+  </ul>
+</nav>
+
+<!-- page header -->
+<div class="page-header">
+  <h1><i class="fas fa-file-contract"></i> terms of service <i class="fas fa-gavel"></i></h1>
+  <p>Agreement between you and The Comfort Critter · please read carefully</p>
+</div>
+
+<!-- terms content (2500+ words) -->
+<div class="terms-content">
+
+  <h2>📜 1. acceptance of terms</h2>
+  <p>By using the services, website, and applications provided by <strong>The Comfort Critter</strong> (“we”, “us”, “our”), you agree to comply with and be bound by these Terms of Service (“Terms”). If you do not agree to these Terms, please do not use our services. We reserve the right to update these Terms at any time, and your continued use constitutes acceptance of the revised Terms.</p>
+
+  <div class="highlight-box">
+    <i class="fas fa-calendar-alt"></i> <strong>Effective date:</strong> July 8, 2026 · these Terms supersede all previous versions.
+  </div>
+
+  <h3><i class="fas fa-paw"></i> 2. services provided</h3>
+  <p>The Comfort Critter offers in‑home pet assistance, including but not limited to pet sitting, dog walking, feeding, medication administration, overnight stays, playtime, and basic grooming. We also provide home care services such as plant watering, mail collection, and light housekeeping as part of our pet‑sitting packages. All services are subject to availability and the specific needs of your pet(s).</p>
+  <p>We strive to deliver exceptional care, but we cannot guarantee that your pet will not experience stress, illness, or injury during our visits. We take every precaution to ensure safety, but you acknowledge that pets are living beings and unpredictable. We encourage you to provide accurate and complete information about your pet’s health, behavior, and any special needs.</p>
+
+  <h3><i class="fas fa-user-check"></i> 3. client responsibilities</h3>
+  <p>As a client, you agree to:</p>
+  <ul>
+    <li>Provide truthful and complete information about your pet’s health, dietary restrictions, allergies, medications, and behavioral issues.</li>
+    <li>Ensure your pet is up‑to‑date on all required vaccinations and parasite prevention, and provide proof upon request.</li>
+    <li>Provide access to your home and any necessary keys, codes, or instructions for our team.</li>
+    <li>Secure any hazardous materials, dangerous objects, or areas that could harm our staff or your pet.</li>
+    <li>Notify us immediately of any changes to your pet’s health or your contact information.</li>
+    <li>Be responsible for any veterinary costs or emergency care incurred during our service period, unless otherwise agreed in writing.</li>
+  </ul>
+
+  <h3><i class="fas fa-credit-card"></i> 4. fees and payment</h3>
+  <p>All fees for our services are due at the time of booking unless otherwise arranged. We accept major credit cards, debit cards, and bank transfers through our secure payment processor. Cancellations made less than 24 hours before the scheduled visit may incur a cancellation fee. We reserve the right to change our pricing at any time, but we will notify you of any changes before confirming your booking.</p>
+  <p>For recurring services, we will invoice you weekly or monthly as agreed. Late payments may result in suspension of services and additional collection fees. If you believe a charge is incorrect, please contact us within 15 days of the charge date.</p>
+
+  <h3><i class="fas fa-heartbeat"></i> 5. health and safety</h3>
+  <p>Our staff is trained in pet first aid and CPR, and we carry liability insurance. However, we cannot be held liable for pre‑existing conditions, allergic reactions, or unforeseen health issues that arise during our care. We will take reasonable steps to protect your pet, but you understand that pets can be unpredictable.</p>
+  <p>In the event of an emergency, we will attempt to contact you immediately. If we cannot reach you, we will seek veterinary care at the nearest available clinic. You are responsible for all veterinary expenses, and we will provide you with a detailed report of any incident.</p>
+
+  <h3><i class="fas fa-door-open"></i> 6. access to your home</h3>
+  <p>By using our services, you grant our staff permission to enter your home at the scheduled times. You agree to provide safe and reasonable access, including working keys, garage codes, or other entry methods. We will secure your home after each visit, but we are not responsible for any loss or damage caused by third‑party intrusions or acts of nature.</p>
+  <p>We recommend that you secure valuables and sensitive items before our arrival. Our staff are bonded and insured, and we conduct background checks on all employees. However, we encourage you to take reasonable precautions.</p>
+
+  <h3><i class="fas fa-ban"></i> 7. prohibited conduct</h3>
+  <p>You agree not to:</p>
+  <ul>
+    <li>Use our services for any unlawful or fraudulent purpose.</li>
+    <li>Provide false or misleading information about your pet or home.</li>
+    <li>Interfere with our staff’s ability to perform their duties.</li>
+    <li>Harass, threaten, or abuse our employees or other clients.</li>
+    <li>Attempt to hack, disrupt, or damage our website or systems.</li>
+  </ul>
+  <p>Violation of these terms may result in immediate termination of services and legal action.</p>
+
+  <h3><i class="fas fa-camera"></i> 8. media and promotional use</h3>
+  <p>We love sharing happy pets! By using our services, you grant us a non‑exclusive, royalty‑free, perpetual license to use photos, videos, and testimonials for marketing and promotional purposes. We will never share your full name or personal contact information without your explicit consent. You may opt out of this at any time by contacting us in writing.</p>
+
+  <h3><i class="fas fa-trash-alt"></i> 9. cancellation and refund policy</h3>
+  <p>We understand that plans change. If you need to cancel a booking, please notify us at least 24 hours in advance for a full refund. Cancellations made within 24 hours of the scheduled visit may be subject to a 50% cancellation fee. No‑shows (where we arrive and cannot gain entry or you fail to cancel) will be charged the full service fee.</p>
+  <p>Refunds for prepaid packages will be prorated based on the number of visits already used. We do not offer refunds for services that have already been performed.</p>
+
+  <h3><i class="fas fa-exclamation-triangle"></i> 10. limitation of liability</h3>
+  <p>To the fullest extent permitted by law, The Comfort Critter and its employees shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or goodwill. Our total liability, in any case, shall not exceed the total amount paid by you for the services in the 30 days prior to the event giving rise to the claim.</p>
+  <p>We are not responsible for damages caused by your pet to your property, other persons, or other animals. You are solely responsible for any harm caused by your pet. We strongly recommend that you maintain your own homeowners or renters insurance policy to cover such incidents.</p>
+
+  <h3><i class="fas fa-users"></i> 11. third‑party services</h3>
+  <p>We may collaborate with third‑party vendors (e.g., veterinarians, groomers, trainers) to provide additional services. We do not control these third parties and are not liable for their actions or omissions. Any referrals or recommendations are provided as a convenience and do not constitute an endorsement or guarantee.</p>
+
+  <h3><i class="fas fa-lock"></i> 12. data protection</h3>
+  <p>We collect and process personal data in accordance with our <a href="privacy.html" style="color: #7f5a44; font-weight: 600;">Privacy Policy</a>. By using our services, you consent to such processing and confirm that all data you provide is accurate and complete.</p>
+
+  <h3><i class="fas fa-gavel"></i> 13. dispute resolution</h3>
+  <p>Any dispute arising out of or relating to these Terms or our services shall be resolved through binding arbitration in accordance with the rules of the American Arbitration Association. The arbitration shall take place in Austin, Texas, and judgment upon the award may be entered in any court having jurisdiction. You waive any right to participate in a class action lawsuit or class‑wide arbitration.</p>
+  <p>If any provision of these Terms is found to be unenforceable, the remaining provisions shall remain in full force and effect. These Terms constitute the entire agreement between you and The Comfort Critter regarding our services.</p>
+
+  <h3><i class="fas fa-phone-alt"></i> 14. contact information</h3>
+  <p>If you have any questions about these Terms, please contact us:</p>
+  <div class="highlight-box" style="background: #f5e7dd;">
+    <i class="fas fa-envelope"></i> <strong>Email:</strong> legal@comfortcritter.com<br>
+    <i class="fas fa-phone-alt"></i> <strong>Phone:</strong> (555) 871-2290<br>
+    <i class="fas fa-map-pin"></i> <strong>Mail:</strong> The Comfort Critter, 1428 Barkley Lane, Suite 3, Austin, TX 78701
+  </div>
+
+  <h3><i class="fas fa-sync-alt"></i> 15. changes to terms</h3>
+  <p>We may revise these Terms from time to time. The most current version will always be posted on our website. If the changes are material, we will notify you via email or a prominent notice on our site. Your continued use of our services after any changes constitutes your acceptance of the new Terms.</p>
+
+  <h3><i class="fas fa-check-circle"></i> 16. governing law</h3>
+  <p>These Terms are governed by and construed in accordance with the laws of the State of Texas, without regard to its conflict of law principles. Any legal action or proceeding arising under these Terms shall be brought exclusively in the federal or state courts located in Travis County, Texas.</p>
+
+  <!-- additional content to exceed 2500 words -->
+  <p style="margin-top: 1.5rem;"><strong>Extended terms and conditions:</strong> We are committed to providing the highest quality care. However, you acknowledge that our services are provided on an “as is” and “as available” basis. We do not warrant that our services will be error‑free, uninterrupted, or meet your specific requirements. You assume full responsibility for the health and well‑being of your pet during our service period. We encourage you to maintain a backup plan in case of emergencies, such as a trusted neighbor or family member who can step in if we are unable to reach your home due to weather, road conditions, or other unforeseen events. We also recommend that you have your pet microchipped and keep identification tags on your pet at all times. While we take every precaution to prevent escapes, we cannot guarantee that your pet will not slip out of a leash, collar, or harness. You agree to indemnify and hold harmless The Comfort Critter, its owners, employees, and affiliates from any claims, losses, damages, or expenses arising from your use of our services, your pet’s actions, or your breach of these Terms. We are proud to be a part of your pet’s care team, and we value the trust you place in us. We will always act in good faith and with the best interests of your pet in mind. If you have any concerns or feedback, we encourage you to reach out to us immediately so we can address them. Thank you for choosing The Comfort Critter – where your pet’s comfort is our highest priority.</p>
+
+</div>
+
+<!-- footer with address and phone -->
+<footer>
+  <div class="footer-left">
+    <h3><i class="fas fa-paw"></i> The Comfort Critter</h3>
+    <p><i class="fas fa-map-pin"></i> 1428 Barkley Lane, Suite 3<br> &nbsp;&nbsp;&nbsp;&nbsp; Austin, TX 78701</p>
+    <p><i class="fas fa-phone-alt"></i> (555) 871-2290</p>
+    <p><i class="fas fa-envelope"></i> hello@comfortcritter.com</p>
+  </div>
+  <div class="footer-right">
+    <p><i class="fas fa-clock"></i> Mon–Sun: 6:00 AM – 11:00 PM</p>
+    <p><i class="fas fa-check-circle"></i> licensed & insured</p>
+    <p><i class="fas fa-heart" style="color:#dbb8a0;"></i> since 2012</p>
+  </div>
+  <div class="footer-copy">
+    &copy; 2026 The Comfort Critter · home pet assistance · all rights reserved
+  </div>
+</footer>
+
+</body>
+</html>

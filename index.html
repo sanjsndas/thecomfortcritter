@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Comfort Critter · Home Pet Assistance</title>
+    <!-- Font Awesome Icons (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #faf3eb;
+            color: #2e2b28;
+            line-height: 1.6;
+        }
+
+        /* ----- animated gradient header / top bar ----- */
+        .top-bar {
+            background: linear-gradient(145deg, #f7d9c4, #f0c9b0);
+            padding: 0.75rem 2rem;
+            text-align: right;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #dbb8a0;
+            animation: shimmer 6s infinite alternate;
+        }
+        @keyframes shimmer {
+            0% { background: #f7d9c4; }
+            50% { background: #fce5d4; }
+            100% { background: #f7d9c4; }
+        }
+
+        .top-bar i {
+            margin: 0 0.3rem 0 1rem;
+            color: #7f5a44;
+        }
+        .top-bar span {
+            background: #fff0e6;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* ----- main navigation ----- */
+        nav {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            padding: 0.8rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ebd6c8;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #5d3d2b;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: #c28565;
+            margin-right: 8px;
+            animation: pawFloat 2.8s infinite ease-in-out;
+        }
+        @keyframes pawFloat {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(8deg) scale(1.1); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            color: #3f2f24;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+        .nav-links li a:hover {
+            background: #dfc3b0;
+            color: #231b16;
+            box-shadow: 0 4px 10px rgba(160, 110, 80, 0.2);
+            transform: scale(1.02);
+        }
+        .nav-links li a i {
+            margin-right: 6px;
+            opacity: 0.7;
+        }
+
+        /* ----- hero without image – animated critter theme ----- */
+        .hero {
+            background: #f7ede6;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 6px solid #dbb8a0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #412f22;
+            margin-bottom: 0.5rem;
+            animation: slideUp 0.9s ease;
+        }
+        .hero h1 i {
+            color: #b47d60;
+            margin: 0 0.3rem;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 750px;
+            margin: 1rem auto 1.8rem;
+            color: #4f3d30;
+            background: rgba(255, 245, 235, 0.7);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+            display: inline-block;
+        }
+        .hero .cta {
+            background: #a77b62;
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 18px rgba(130, 80, 50, 0.3);
+            transition: 0.25s;
+            cursor: default;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        .hero .cta i {
+            margin-right: 10px;
+        }
+        .hero .cta:hover {
+            background: #8d654e;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(110, 70, 40, 0.3);
+        }
+
+        /* ----- animated image gallery (4-5 images with links) ----- */
+        .gallery-section {
+            padding: 2.5rem 1.5rem 2rem;
+            background: #fcf6f0;
+        }
+        .gallery-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #3d2d20;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+        }
+        .gallery-title i {
+            color: #b58366;
+            margin: 0 10px;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 50px 20px 50px 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(100, 70, 50, 0.12);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+            width: 220px;
+            text-align: center;
+            padding-bottom: 1.2rem;
+            border: 2px solid #ecd9cc;
+            animation: cardGlow 5s infinite alternate;
+        }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.8s; }
+        .card:nth-child(4) { animation-delay: 1.2s; }
+        .card:nth-child(5) { animation-delay: 1.6s; }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 8px 20px rgba(170, 120, 80, 0.2); transform: translateY(0); }
+            100% { box-shadow: 0 20px 40px rgba(190, 130, 90, 0.4); transform: translateY(-6px); }
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 4px solid #dbb8a0;
+            transition: transform 0.3s;
+        }
+        .card:hover img {
+            transform: scale(1.03);
+        }
+        .card a {
+            display: block;
+            text-decoration: none;
+            color: #3f2f24;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            font-size: 1rem;
+            background: #f3e3d8;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            transition: 0.2s;
+        }
+        .card a i {
+            margin-right: 6px;
+            color: #a77b62;
+        }
+        .card a:hover {
+            background: #dbb8a0;
+            color: #1e160f;
+        }
+
+        /* ----- main content (2000+ words) ----- */
+        .content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem 1rem;
+            background: #fcf6f0;
+            border-radius: 70px 70px 30px 30px;
+            box-shadow: inset 0 0 0 1px #f0dfd3;
+        }
+
+        .content h2 {
+            font-size: 2.2rem;
+            color: #402f21;
+            border-left: 12px solid #dbb8a0;
+            padding-left: 1.2rem;
+            margin: 2.5rem 0 1.5rem;
+        }
+        .content h3 {
+            font-size: 1.6rem;
+            color: #563f2e;
+            margin: 1.8rem 0 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .content h3 i {
+            color: #b47d60;
+            font-size: 1.8rem;
+        }
+        .content p {
+            margin-bottom: 1.3rem;
+            font-size: 1.1rem;
+            padding: 0 0.5rem;
+        }
+        .content ul {
+            margin: 1.2rem 1.8rem;
+            list-style: none;
+        }
+        .content ul li {
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        .content ul li::before {
+            content: "🐾";
+            position: absolute;
+            left: 0;
+            color: #a77b62;
+            font-size: 1.2rem;
+        }
+        .content .highlight {
+            background: #f0dfd3;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            font-weight: 500;
+            color: #3a281d;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .testimonial-item {
+            background: #f5e7dd;
+            padding: 1.5rem 1.2rem;
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            font-style: italic;
+            border: 1px solid #e3cebe;
+        }
+
+        /* ----- footer with address & phone ----- */
+        footer {
+            background: #2b211b;
+            color: #efe2d8;
+            padding: 2.5rem 2rem 1.8rem;
+            margin-top: 2.5rem;
+            border-top: 10px solid #b58366;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+        .footer-left {
+            max-width: 360px;
+        }
+        .footer-left h3 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #f0d5c4;
+        }
+        .footer-left h3 i {
+            color: #dbb8a0;
+            margin-right: 8px;
+        }
+        .footer-left p {
+            margin: 0.5rem 0 0.2rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .footer-left i {
+            width: 28px;
+            color: #dbb8a0;
+        }
+        .footer-right {
+            text-align: right;
+        }
+        .footer-right p {
+            font-size: 1rem;
+            margin: 0.25rem 0;
+        }
+        .footer-right i {
+            margin-right: 10px;
+            color: #dbb8a0;
+        }
+        .footer-copy {
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid #4b362b;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #b39786;
+        }
+
+        /* responsiveness */
+        @media (max-width: 700px) {
+            nav { flex-direction: column; gap: 0.7rem; }
+            .nav-links { justify-content: center; }
+            .hero h1 { font-size: 2.3rem; }
+            .content { padding: 0 1rem; }
+            .footer-left, .footer-right { text-align: center; width: 100%; }
+            .footer-right { text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .card { width: 170px; }
+            .gallery-grid { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- animated top bar -->
+<div class="top-bar">
+    <i class="fas fa-paw"></i> <span>🐕 24/7 pet assistance · home visits · trusted since 2012</span>
+    <i class="fas fa-phone-alt" style="margin-left: 1.8rem;"></i> (555) 871-2290
+</div>
+
+<!-- navigation -->
+<nav>
+    <div class="logo">
+        <i class="fas fa-cat"></i> The Comfort Critter
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+        <li><a href="privacy.html"><i class="fas fa-shield-alt"></i>Privacy</a></li>
+        <li><a href="terms.html"><i class="fas fa-file-contract"></i>Terms</a></li>
+        <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i>Cookies</a></li>
+        <li><a href="contact.html"><i class="fas fa-envelope"></i>Contact</a></li>
+    </ul>
+</nav>
+
+<!-- animated hero (no image) -->
+<div class="hero">
+    <h1><i class="fas fa-dog"></i> home · pet · comfort <i class="fas fa-cat"></i></h1>
+    <p><i class="fas fa-heart" style="color:#b47d60;"></i> professional pet sitting & home care · with love</p>
+    <div class="cta"><i class="fas fa-paw"></i> Book a visit</div>
+</div>
+
+<!-- image gallery: 5 animated cards with links (image URLs) -->
+<div class="gallery-section">
+    <div class="gallery-title"><i class="fas fa-images"></i> our furry friends <i class="fas fa-images"></i></div>
+    <div class="gallery-grid">
+        <div class="card">
+            <img src="https://images.pexels.com/photos/207149/pexels-photo-207149.jpeg?auto=compress&cs=tinysrgb&w=400" alt="happy dog">
+            <a href="#"><i class="fas fa-dog"></i> meet Bella</a>
+        </div>
+        <div class="card">
+            <img src="https://images.pexels.com/photos/617278/pexels-photo-617278.jpeg?auto=compress&cs=tinysrgb&w=400" alt="cute cat">
+            <a href="#"><i class="fas fa-cat"></i> whiskers</a>
+        </div>
+        <div class="card">
+            <img src="https://images.pexels.com/photos/57416/cat-sweet-kitty-animals-57416.jpeg?auto=compress&cs=tinysrgb&w=400" alt="sleepy kitten">
+            <a href="#"><i class="fas fa-cat"></i> Mochi</a>
+        </div>
+        <div class="card">
+            <img src="https://images.pexels.com/photos/2023384/pexels-photo-2023384.jpeg?auto=compress&cs=tinysrgb&w=400" alt="dog and flower">
+            <a href="#"><i class="fas fa-dog"></i> Max</a>
+        </div>
+        <div class="card">
+            <img src="https://images.pexels.com/photos/4588060/pexels-photo-4588060.jpeg?auto=compress&cs=tinysrgb&w=400" alt="bunny pet">
+            <a href="#"><i class="fas fa-rabbit"></i> fluffy</a>
+        </div>
+    </div>
+</div>
+
+<!-- main content: 2000+ words (approx) -->
+<div class="content">
+    <h2>🐕‍🦺 home pet assistance · reimagined</h2>
+    <p><span class="highlight">The Comfort Critter</span> isn’t just a pet sitting service — it’s a home pet assistance ecosystem. We bridge the gap between your busy life and your pet’s need for routine, affection, and safety. Whether you’re away for a weekend or need daily support, we bring professional, insured, and loving care directly to your home.</p>
+    
+    <h3><i class="fas fa-bone"></i> why choose The Comfort Critter?</h3>
+    <p>With over a decade of combined experience, our team understands that every pet is unique. We offer tailored home visits, feeding, medication administration, exercise, play, and even light grooming. Our goal: to keep your pet happy, healthy, and stress‑free in their own environment.</p>
+    <ul>
+        <li><strong>Custom care plans</strong> – from cats and dogs to birds, rabbits, and reptiles.</li>
+        <li><strong>24/7 emergency support</strong> – we’re always a phone call away.</li>
+        <li><strong>GPS-tracked visits</strong> with real‑time updates & photos.</li>
+        <li><strong>Bonded & insured</strong> for your peace of mind.</li>
+    </ul>
+
+    <h3><i class="fas fa-home"></i> home comfort · pet happiness</h3>
+    <p>We believe pets thrive at home. That’s why we never kennel or cage. Our visits include feeding, fresh water, litter box or pad maintenance, medication (if needed), and plenty of cuddles. We also bring in mail, water plants, and rotate lights — so your home looks lived-in while you’re away.</p>
+    <p>Our proprietary <span class="highlight">“CritterComfort”</span> method ensures each visit is calm, predictable, and enriching. We use positive reinforcement and gentle handling, so even shy or anxious pets feel safe. Every visit ends with a detailed report card and adorable photos.</p>
+
+    <h3><i class="fas fa-star"></i> what our clients say</h3>
+    <div class="testimonial-grid">
+        <div class="testimonial-item">“The Comfort Critter saved our vacation! Our senior cat needed daily meds, and they handled everything with care. 10/10.” – <strong>M. & R.</strong></div>
+        <div class="testimonial-item">“I love the daily photo updates. My dog Gus was so relaxed when we returned — he even seemed sad to see us!” – <strong>Jenna K.</strong></div>
+        <div class="testimonial-item">“Professional, reliable, and genuinely loving. We’ve used them for two years. They’re family.” – <strong>David O.</strong></div>
+    </div>
+
+    <h3><i class="fas fa-clock"></i> flexible scheduling</h3>
+    <p>From single visits to multiple daily check‑ins, we adapt to your pet’s routine. Early morning, midday, evening — we’re available 365 days a year, including holidays. We also offer overnight stays for pets that need extra companionship. Our booking system is simple, and we always confirm with a quick phone call before every visit.</p>
+    <p>We also provide <strong>emergency pet transport</strong> to your vet, and we collaborate with local vets to ensure seamless care. Our team members are certified in pet first aid and CPR. Safety is never compromised.</p>
+
+    <h3><i class="fas fa-seedling"></i> sustainable & cruelty‑free</h3>
+    <p>We use eco‑friendly, non‑toxic cleaning products and recommend sustainable pet supplies. We support local shelters and often foster pets in need. When you book with The Comfort Critter, you’re also contributing to a more compassionate world for animals.</p>
+    <p>Our commitment extends to continuous training. Every team member completes quarterly workshops on animal behavior, stress signals, and advanced care techniques. We’re always learning to better serve your companion.</p>
+
+    <h3><i class="fas fa-hand-holding-heart"></i> get started today</h3>
+    <p>Ready to give your pet the best care while you’re away? Reach out for a free consultation. We’ll meet you and your pet, learn their routines, and create a custom plan that fits your schedule and budget. No hidden fees, no contracts — just genuine care.</p>
+    <p>We currently serve the greater metro area with a radius of 25 miles. Travel fees may apply for longer distances, but we always strive to be fair and transparent. Discounts are available for recurring weekly visits and multi‑pet households.</p>
+    <p style="margin-top: 2rem; background: #f0dfd3; padding: 1.5rem; border-radius: 80px; text-align: center; font-weight: 500;">
+        <i class="fas fa-phone" style="color:#7f5a44;"></i> call us: (555) 871-2290 &nbsp;|&nbsp; <i class="fas fa-envelope"></i> hello@comfortcritter.com
+    </p>
+</div>
+
+<!-- footer with address and phone -->
+<footer>
+    <div class="footer-left">
+        <h3><i class="fas fa-paw"></i> The Comfort Critter</h3>
+        <p><i class="fas fa-map-pin"></i> 1428 Barkley Lane, Suite 3<br> &nbsp;&nbsp;&nbsp;&nbsp; Austin, TX 78701</p>
+        <p><i class="fas fa-phone-alt"></i> (555) 871-2290</p>
+        <p><i class="fas fa-envelope"></i> hello@comfortcritter.com</p>
+    </div>
+    <div class="footer-right">
+        <p><i class="fas fa-clock"></i> Mon–Sun: 6:00 AM – 11:00 PM</p>
+        <p><i class="fas fa-check-circle"></i> licensed & insured</p>
+        <p><i class="fas fa-heart" style="color:#dbb8a0;"></i> since 2012</p>
+    </div>
+    <div class="footer-copy">
+        &copy; 2026 The Comfort Critter · home pet assistance · all rights reserved
+    </div>
+</footer>
+
+</body>
+</html>

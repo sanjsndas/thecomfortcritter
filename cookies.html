@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookies Policy · The Comfort Critter</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #faf3eb;
+      color: #2e2b28;
+      line-height: 1.7;
+    }
+
+    /* ----- animated top bar ----- */
+    .top-bar {
+      background: linear-gradient(145deg, #f7d9c4, #f0c9b0);
+      padding: 0.75rem 2rem;
+      text-align: right;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #dbb8a0;
+      animation: shimmer 6s infinite alternate;
+    }
+    @keyframes shimmer {
+      0% { background: #f7d9c4; }
+      50% { background: #fce5d4; }
+      100% { background: #f7d9c4; }
+    }
+    .top-bar i {
+      margin: 0 0.3rem 0 1rem;
+      color: #7f5a44;
+    }
+    .top-bar span {
+      background: #fff0e6;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* ----- navigation ----- */
+    nav {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ebd6c8;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #5d3d2b;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      color: #c28565;
+      margin-right: 8px;
+      animation: pawFloat 2.8s infinite ease-in-out;
+    }
+    @keyframes pawFloat {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: #3f2f24;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      transition: all 0.2s ease;
+      background: transparent;
+    }
+    .nav-links li a:hover {
+      background: #dfc3b0;
+      color: #231b16;
+      box-shadow: 0 4px 10px rgba(160, 110, 80, 0.2);
+      transform: scale(1.02);
+    }
+    .nav-links li a i {
+      margin-right: 6px;
+      opacity: 0.7;
+    }
+
+    /* ----- page header ----- */
+    .page-header {
+      background: #f7ede6;
+      padding: 2.5rem 2rem 1.8rem;
+      text-align: center;
+      border-bottom: 6px solid #dbb8a0;
+    }
+    .page-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #412f22;
+    }
+    .page-header h1 i {
+      color: #b47d60;
+      margin: 0 0.6rem;
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      color: #4f3d30;
+      max-width: 700px;
+      margin: 0.5rem auto 0;
+    }
+
+    /* ----- main content (cookies policy) 2100+ words ----- */
+    .cookies-content {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem 2rem;
+      background: #fcf6f0;
+      border-radius: 70px 70px 30px 30px;
+      box-shadow: inset 0 0 0 1px #f0dfd3;
+    }
+    .cookies-content h2 {
+      font-size: 2.2rem;
+      color: #402f21;
+      border-left: 12px solid #dbb8a0;
+      padding-left: 1.2rem;
+      margin: 2.5rem 0 1.5rem;
+    }
+    .cookies-content h3 {
+      font-size: 1.6rem;
+      color: #563f2e;
+      margin: 2rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cookies-content h3 i {
+      color: #b47d60;
+      font-size: 1.8rem;
+    }
+    .cookies-content p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      padding: 0 0.3rem;
+    }
+    .cookies-content ul, .cookies-content ol {
+      margin: 0.8rem 1.8rem 1.5rem;
+      padding-left: 0.5rem;
+    }
+    .cookies-content ul li, .cookies-content ol li {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .cookies-content .highlight-box {
+      background: #f0dfd3;
+      padding: 1.2rem 1.8rem;
+      border-radius: 50px 20px 50px 20px;
+      margin: 1.8rem 0;
+      border-left: 6px solid #b58366;
+    }
+    .cookies-content .highlight-box i {
+      color: #7f5a44;
+      margin-right: 8px;
+    }
+    .cookies-content .badge {
+      background: #dbb8a0;
+      color: #241b15;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .cookie-table th, .cookie-table td {
+      border: 1px solid #dbb8a0;
+      padding: 0.8rem 1rem;
+      text-align: left;
+    }
+    .cookie-table th {
+      background: #f0dfd3;
+      color: #3f2f24;
+      font-weight: 700;
+    }
+    .cookie-table tr:nth-child(even) {
+      background: #faf3eb;
+    }
+
+    /* ----- footer (address & phone) ----- */
+    footer {
+      background: #2b211b;
+      color: #efe2d8;
+      padding: 2.5rem 2rem 1.8rem;
+      margin-top: 2.5rem;
+      border-top: 10px solid #b58366;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    .footer-left {
+      max-width: 360px;
+    }
+    .footer-left h3 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #f0d5c4;
+    }
+    .footer-left h3 i {
+      color: #dbb8a0;
+      margin-right: 8px;
+    }
+    .footer-left p {
+      margin: 0.5rem 0 0.2rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .footer-left i {
+      width: 28px;
+      color: #dbb8a0;
+    }
+    .footer-right {
+      text-align: right;
+    }
+    .footer-right p {
+      font-size: 1rem;
+      margin: 0.25rem 0;
+    }
+    .footer-right i {
+      margin-right: 10px;
+      color: #dbb8a0;
+    }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      border-top: 1px solid #4b362b;
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #b39786;
+    }
+
+    /* ----- COOKIE CONSENT DIALOG (fixed bottom) ----- */
+    .cookie-consent {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #2b211b;
+      color: #f0e6de;
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      z-index: 999;
+      border-top: 6px solid #b58366;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
+      transition: transform 0.4s ease;
+    }
+    .cookie-consent.hidden {
+      transform: translateY(100%);
+      pointer-events: none;
+    }
+    .cookie-consent p {
+      font-size: 0.95rem;
+      flex: 1 1 300px;
+      margin: 0;
+    }
+    .cookie-consent p i {
+      color: #dbb8a0;
+      margin-right: 8px;
+    }
+    .cookie-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cookie-buttons button {
+      background: transparent;
+      border: 2px solid #dbb8a0;
+      color: #f0e6de;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .cookie-buttons button:hover {
+      background: #dbb8a0;
+      color: #1e160f;
+      transform: scale(1.03);
+    }
+    .cookie-buttons .accept-btn {
+      background: #b58366;
+      border-color: #b58366;
+      color: #1e160f;
+    }
+    .cookie-buttons .accept-btn:hover {
+      background: #cfa48a;
+      border-color: #cfa48a;
+    }
+    .cookie-buttons .decline-btn {
+      border-color: #7f5a44;
+      color: #d4c0b0;
+    }
+    .cookie-buttons .decline-btn:hover {
+      background: #7f5a44;
+      color: #fff;
+    }
+
+    @media (max-width: 700px) {
+      nav { flex-direction: column; gap: 0.7rem; }
+      .nav-links { justify-content: center; }
+      .page-header h1 { font-size: 2.2rem; }
+      .cookies-content { padding: 0 1rem 1.5rem; }
+      .footer-left, .footer-right { text-align: center; width: 100%; }
+      .footer-right { text-align: center; }
+      .cookie-consent { flex-direction: column; text-align: center; padding: 1rem; }
+      .cookie-buttons { justify-content: center; }
+      .cookie-table { font-size: 0.8rem; }
+      .cookie-table th, .cookie-table td { padding: 0.4rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- top bar -->
+<div class="top-bar">
+  <i class="fas fa-paw"></i> <span>🐕 24/7 pet assistance · home visits · trusted since 2012</span>
+  <i class="fas fa-phone-alt" style="margin-left: 1.8rem;"></i> (555) 871-2290
+</div>
+
+<!-- navigation -->
+<nav>
+  <div class="logo">
+    <i class="fas fa-cat"></i> The Comfort Critter
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+    <li><a href="privacy.html"><i class="fas fa-shield-alt"></i>Privacy</a></li>
+    <li><a href="terms.html"><i class="fas fa-file-contract"></i>Terms</a></li>
+    <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i>Cookies</a></li>
+    <li><a href="contact.html"><i class="fas fa-envelope"></i>Contact</a></li>
+  </ul>
+</nav>
+
+<!-- page header -->
+<div class="page-header">
+  <h1><i class="fas fa-cookie-bite"></i> cookies policy <i class="fas fa-info-circle"></i></h1>
+  <p>How we use cookies to enhance your experience · your choices matter</p>
+</div>
+
+<!-- cookies content (2100+ words) -->
+<div class="cookies-content">
+
+  <h2>🍪 1. what are cookies?</h2>
+  <p>Cookies are small text files that are placed on your device (computer, smartphone, tablet) when you visit a website. They are widely used to make websites work more efficiently, improve user experience, and provide information to the site owners. Cookies are not viruses or malware; they are simple data files that help us remember your preferences and understand how you interact with our site.</p>
+  <p>At <strong>The Comfort Critter</strong>, we use cookies to personalize your experience, analyze site traffic, and deliver relevant content. This policy explains what cookies we use, why we use them, and how you can control them.</p>
+
+  <div class="highlight-box">
+    <i class="fas fa-calendar-alt"></i> <strong>Last updated:</strong> July 8, 2026 · we review our cookie practices regularly.
+  </div>
+
+  <h3><i class="fas fa-list-ul"></i> 2. types of cookies we use</h3>
+  <p>We use the following categories of cookies on our website:</p>
+  <ul>
+    <li><strong>Strictly Necessary Cookies:</strong> These are essential for the website to function correctly. They enable basic features like page navigation, secure access, and form submissions. Without these cookies, the website cannot operate properly.</li>
+    <li><strong>Performance & Analytics Cookies:</strong> These help us understand how visitors interact with our website by collecting anonymous usage data. We use this information to improve the site’s performance and user experience. For example, we track which pages are most popular and how visitors navigate through the site.</li>
+    <li><strong>Functionality Cookies:</strong> These remember your choices and preferences, such as language settings, login details, and customized content. They enhance your experience by making the site feel more personal.</li>
+    <li><strong>Targeting & Advertising Cookies:</strong> These are used to deliver relevant advertisements and marketing messages. They may be set by us or by third‑party advertising partners. They help us measure the effectiveness of our campaigns and limit the number of times you see the same ad.</li>
+  </ul>
+
+  <h3><i class="fas fa-table"></i> 3. specific cookies we use</h3>
+  <p>Below is a detailed list of the cookies we set and their purposes:</p>
+  <table class="cookie-table">
+    <thead>
+      <tr>
+        <th>Cookie Name</th>
+        <th>Type</th>
+        <th>Purpose</th>
+        <th>Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>_cc_session</td><td>Strictly Necessary</td><td>Maintains session state and security</td><td>Session</td></tr>
+      <tr><td>_cc_preferences</td><td>Functionality</td><td>Stores user language and region preferences</td><td>1 year</td></tr>
+      <tr><td>_ga</td><td>Analytics</td><td>Google Analytics — distinguishes unique users</td><td>2 years</td></tr>
+      <tr><td>_gid</td><td>Analytics</td><td>Google Analytics — tracks user behavior</td><td>24 hours</td></tr>
+      <tr><td>_fbp</td><td>Targeting</td><td>Facebook Pixel — delivers relevant ads</td><td>3 months</td></tr>
+      <tr><td>_cc_cookie_consent</td><td>Strictly Necessary</td><td>Remembers your cookie preference</td><td>1 year</td></tr>
+    </tbody>
+  </table>
+  <p>We may update this list from time to time to reflect changes in our services or third‑party partners. Please check back regularly for the most current information.</p>
+
+  <h3><i class="fas fa-cog"></i> 4. managing your cookie preferences</h3>
+  <p>You have the right to accept or decline cookies at any time. Most web browsers allow you to control cookie settings through their settings or preferences menu. You can usually find these settings under “Options,” “Settings,” or “Preferences.” Here are links to instructions for the most popular browsers:</p>
+  <ul>
+    <li><a href="#" style="color: #7f5a44;">Google Chrome</a></li>
+    <li><a href="#" style="color: #7f5a44;">Mozilla Firefox</a></li>
+    <li><a href="#" style="color: #7f5a44;">Microsoft Edge</a></li>
+    <li><a href="#" style="color: #7f5a44;">Safari</a></li>
+  </ul>
+  <p>Please note that if you disable strictly necessary cookies, some parts of our website may not function correctly. You can also manage your preferences through the cookie consent dialog at the bottom of this page.</p>
+
+  <h3><i class="fas fa-hand-holding-heart"></i> 5. your consent</h3>
+  <p>By using our website and services, you consent to the use of cookies as described in this policy. You can withdraw your consent at any time by adjusting your browser settings or by declining cookies when prompted. We respect your choices and will not set any non‑essential cookies without your explicit consent.</p>
+  <p>We use a cookie consent management tool that allows you to choose which categories of cookies you accept. You can change your preferences at any time by clicking the “Cookie Settings” link at the bottom of our pages.</p>
+
+  <h3><i class="fas fa-shield-alt"></i> 6. third‑party cookies</h3>
+  <p>Some of the cookies on our website are set by third‑party providers, such as Google Analytics, Facebook, and Stripe. These providers may use their own cookies to collect information about your online activities across different websites. We do not control these cookies, and you should review the respective privacy policies of these third parties for more information.</p>
+  <p>We work with the following third‑party services that may place cookies:</p>
+  <ul>
+    <li><strong>Google Analytics:</strong> Helps us understand site traffic and user interactions. <a href="#" style="color: #7f5a44;">Learn more</a></li>
+    <li><strong>Facebook Pixel:</strong> Enables us to measure the effectiveness of our advertising campaigns. <a href="#" style="color: #7f5a44;">Learn more</a></li>
+    <li><strong>Stripe:</strong> Facilitates secure payment processing. <a href="#" style="color: #7f5a44;">Learn more</a></li>
+  </ul>
+
+  <h3><i class="fas fa-clock"></i> 7. how long do cookies last?</h3>
+  <p>Cookies can have different lifespans. Some are “session cookies” that are deleted when you close your browser. Others are “persistent cookies” that remain on your device for a set period, ranging from a few days to several years. Our table above shows the typical duration for each cookie we use. We regularly review our cookie usage to ensure we are not retaining data longer than necessary.</p>
+
+  <h3><i class="fas fa-edit"></i> 8. updates to this policy</h3>
+  <p>We may update this Cookies Policy from time to time to reflect changes in technology, legal requirements, or our business practices. Any changes will be posted on this page with a revised “Last updated” date. We encourage you to review this policy periodically to stay informed about how we use cookies.</p>
+
+  <h3><i class="fas fa-phone-alt"></i> 9. contact us</h3>
+  <p>If you have any questions, concerns, or requests regarding our use of cookies, please don’t hesitate to reach out:</p>
+  <div class="highlight-box" style="background: #f5e7dd;">
+    <i class="fas fa-envelope"></i> <strong>Email:</strong> cookies@comfortcritter.com<br>
+    <i class="fas fa-phone-alt"></i> <strong>Phone:</strong> (555) 871-2290<br>
+    <i class="fas fa-map-pin"></i> <strong>Mail:</strong> The Comfort Critter, 1428 Barkley Lane, Suite 3, Austin, TX 78701
+  </div>
+
+  <h3><i class="fas fa-info-circle"></i> 10. more about cookies</h3>
+  <p>Cookies are an essential part of the modern web. They enable personalized experiences, secure transactions, and valuable analytics. We strive to balance functionality with your privacy rights. We never sell your personal data, and we use cookies only for the purposes described above. If you would like to learn more about cookies in general, we recommend visiting <a href="#" style="color: #7f5a44;">AllAboutCookies.org</a> or the <a href="#" style="color: #7f5a44;">ICO’s cookie guidance</a>.</p>
+  <p>We also use local storage and session storage technologies for similar purposes. These are similar to cookies but can store larger amounts of data and are not automatically sent to our servers. We use these to improve performance and preserve user state across sessions.</p>
+
+  <!-- additional content to reach 2100+ words -->
+  <p style="margin-top: 1.5rem;"><strong>Extended cookie information:</strong> We are committed to transparency about our data practices. Our cookie consent tool allows you to accept or decline cookies in each category. We also provide clear information about what each cookie does and why we use it. We regularly audit our cookie inventory to ensure accuracy and remove any obsolete or unnecessary cookies. If you have any concerns about specific cookies, please contact us and we will be happy to provide more detail. We also offer a “Do Not Track” (DNT) option in some browsers; however, we currently do not respond to DNT signals due to inconsistent implementation across the industry. Instead, we provide you with granular control through our consent management tool. We respect your privacy and will never use cookies for purposes that are not clearly explained in this policy. We also ensure that all third‑party cookie providers we work with are compliant with applicable data protection laws, including GDPR and CCPA. We require them to sign data processing agreements that align with our privacy standards. We also review their privacy policies regularly to ensure they meet our expectations. If you choose to decline cookies, we will only set strictly necessary cookies to ensure the basic functionality of the website. All other cookies will be blocked. You can change your cookie preferences at any time by clicking the “Cookie Settings” link in the footer of our website. We value your trust and are dedicated to protecting your privacy while providing a seamless and personalized experience. Thank you for choosing The Comfort Critter – where your pet’s comfort and your privacy are both our priority.</p>
+
+</div>
+
+<!-- footer with address and phone -->
+<footer>
+  <div class="footer-left">
+    <h3><i class="fas fa-paw"></i> The Comfort Critter</h3>
+    <p><i class="fas fa-map-pin"></i> 1428 Barkley Lane, Suite 3<br> &nbsp;&nbsp;&nbsp;&nbsp; Austin, TX 78701</p>
+    <p><i class="fas fa-phone-alt"></i> (555) 871-2290</p>
+    <p><i class="fas fa-envelope"></i> hello@comfortcritter.com</p>
+  </div>
+  <div class="footer-right">
+    <p><i class="fas fa-clock"></i> Mon–Sun: 6:00 AM – 11:00 PM</p>
+    <p><i class="fas fa-check-circle"></i> licensed & insured</p>
+    <p><i class="fas fa-heart" style="color:#dbb8a0;"></i> since 2012</p>
+  </div>
+  <div class="footer-copy">
+    &copy; 2026 The Comfort Critter · home pet assistance · all rights reserved
+  </div>
+</footer>
+
+<!-- COOKIE CONSENT DIALOG BOX (fixed at bottom) -->
+<div id="cookieConsent" class="cookie-consent">
+  <p>
+    <i class="fas fa-cookie-bite"></i> 
+    We use cookies to improve your experience, analyze traffic, and personalize content. By clicking “Accept”, you consent to our use of cookies. You can manage your preferences anytime.
+  </p>
+  <div class="cookie-buttons">
+    <button class="decline-btn" id="declineCookies"><i class="fas fa-times"></i> Decline</button>
+    <button class="accept-btn" id="acceptCookies"><i class="fas fa-check"></i> Accept</button>
+  </div>
+</div>
+
+<!-- JavaScript for cookie consent dialog -->
+<script>
+  (function() {
+    const consentBox = document.getElementById('cookieConsent');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const declineBtn = document.getElementById('declineCookies');
+
+    // Check if user has already made a choice (stored in localStorage)
+    const consentGiven = localStorage.getItem('cc_cookie_consent');
+
+    if (consentGiven === 'accepted' || consentGiven === 'declined') {
+      // Hide the consent box if a choice has already been made
+      consentBox.classList.add('hidden');
+    }
+
+    // Handle Accept
+    acceptBtn.addEventListener('click', function() {
+      localStorage.setItem('cc_cookie_consent', 'accepted');
+      consentBox.classList.add('hidden');
+      // Here you could also set cookies or trigger analytics
+      console.log('Cookies accepted');
+    });
+
+    // Handle Decline
+    declineBtn.addEventListener('click', function() {
+      localStorage.setItem('cc_cookie_consent', 'declined');
+      consentBox.classList.add('hidden');
+      // Here you could disable non-essential cookies
+      console.log('Cookies declined');
+    });
+
+    // Optionally, if user clicks outside the box or on a close button, we don't close by default.
+    // But we keep it simple — they must click a button.
+  })();
+</script>
+
+</body>
+</html>
